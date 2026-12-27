@@ -1,0 +1,4 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/localdev.pem
+      keyFile: /etc/traefik/certs/localdev-key.pem
