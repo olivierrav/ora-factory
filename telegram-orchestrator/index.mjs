@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/infra/telegram-orchestrator/index.mjs
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -61,6 +62,7 @@ function runTask(chatId, instruction) {
     ['-p', instruction, '--allowedTools', 'Bash,Edit,Write,Read'],
     {
       cwd: env.PROJECT_DIR,
+      stdio: ['ignore', 'pipe', 'pipe'], // Supprime le warning stdin et démarre sans attendre 3 s
       env: { ...process.env, PATH: `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH}` },
     }
   );
@@ -155,3 +157,4 @@ async function poll() {
 }
 
 poll();
+EOF
