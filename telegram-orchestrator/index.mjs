@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/infra/telegram-orchestrator/index.mjs
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
